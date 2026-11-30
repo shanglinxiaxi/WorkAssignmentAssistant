@@ -30,17 +30,56 @@ function renderTasks(){document.querySelector('#taskList').innerHTML=data.tasks.
 function renderWorkload(){let total=data.staff.reduce((s,p)=>s+currentPoints(p.id),0);document.querySelector('#workloadSummary').innerHTML=`<div class="stats"><div class="statbox"><small>周期工作量总计</small><div class="stat">${total}</div></div><div class="statbox"><small>参与排工人数</small><div class="stat">${activeStaff().length}</div></div><div class="statbox"><small>排序依据</small><div style="font-size:15px;font-weight:700">${workloadMode()}</div></div></div><table class="table"><thead><tr><th>员工</th><th>上周期</th><th>本周期</th><th>当前排序参考</th></tr></thead><tbody>${data.staff.map(s=>`<tr><td>${esc(s.name)} ${s.off?'<span class="pill orange">休班</span>':''}</td><td>${data.lastWorkload[s.id]||0}</td><td>${currentPoints(s.id)}</td><td>${s.off?'—':sourceWorkload(s.id)}</td></tr>`).join('')}</tbody></table>`;}
 function renderEmployee(){let roster=data.plan?.assignments||[];document.querySelector('#employeeRoster').innerHTML=roster.length?roster.map(a=>`<div class="rosterline"><strong>${esc(a.personName)}</strong><div><div class="taskchips">${a.tasks.map(t=>`<span class="chip">${esc(t.name)}</span>`).join('')}</div><small class="muted">已完成工作量：${currentPoints(a.personId)}</small></div><div>${a.tasks.some(t=>!t.done)?`<button class="smallbtn" onclick="completeNext(${a.personId})">完成一项</button>`:'<span class="pill green">今日已完成</span>'}</div></div>`).join(''):'<p class="muted">管理员尚未计算今日安排。</p>';let done=data.completed||[];document.querySelector('#completedList').innerHTML=done.length?`<table class="table"><thead><tr><th>员工</th><th>工作</th><th>分值</th><th>时间</th></tr></thead><tbody>${done.slice().reverse().map(c=>`<tr><td>${esc(c.personName)}</td><td>${esc(c.taskName)}</td><td>${c.points}</td><td>${esc(c.time)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">暂无完成记录</p>';}
 function shuffle(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function compute(){let pool=activeStaff();if(!pool.length){alert('没有可参与排工的员工');return}let loads=Object.fromEntries(pool.map(s=>[s.id,sourceWorkload(s.id)]));let projectedLoads={...loads};let assignments=Object.fromEntries(pool.map(s=>[s.id,{personId:s.id,personName:s.name,tasks:[]} ]));let resultTasks=[],shortages=[],deferred=[];let used=new Set();let tieLogs=[];
-// Tasks in configured order. The allocator respects non-multi-assignment conflicts.
-for(let task of data.tasks){let candidates=pool.filter(s=>task.multi||!used.has(s.id));let tieSorted=[];
-if(task.rule==='low'||task.rule==='high'){candidates.sort((a,b)=>task.rule==='low'?projectedLoads[a.id]-projectedLoads[b.id]:projectedLoads[b.id]-projectedLoads[a.id]);let top=candidates.length?projectedLoads[candidates[0].id]:null;let ties=candidates.filter(s=>projectedLoads[s.id]===top);if(ties.length>1){let shuffled=shuffle(ties);tieSorted=shuffled.map(s=>s.name);let tieSet=new Set(ties.map(s=>s.id));candidates=[...shuffled,...candidates.filter(s=>!tieSet.has(s.id))];tieLogs.push({task:task.name,group:ties.map(s=>s.name),result:tieSorted})}}
-else candidates=shuffle(candidates);
-let picked=candidates.slice(0,Math.min(task.count,candidates.length));let missing=task.count-picked.length;let actualCount=picked.length;
-if(missing>0){if(task.optional){deferred.push({task:task.name,reason:`缺少${missing}人，建议延期`});actualCount=0;picked=[];}else if(actualCount>=task.min){shortages.push({task:task.name,need:task.count,actual:actualCount,option:`缩减至${actualCount}人（最低${task.min}人）`});}else shortages.push({task:task.name,need:task.count,actual:actualCount,option:`人员不足，无法满足最低${task.min}人`});}
-if(picked.length){let split=task.points/picked.length;for(let s of picked){assignments[s.id].tasks.push({id:task.id,name:task.name,points:split,done:false});projectedLoads[s.id]+=split;if(!task.multi)used.add(s.id);}resultTasks.push({task:task.name,count:picked.length,points:task.points,assigned:picked.map(s=>s.name),short:missing>0});}
+function allocationStatus(task,actual){
+  const target=Number(task.count)||0, minimum=Number(task.min)||0;
+  const missing=Math.max(0,target-actual);
+  if(!missing)return {missing:0,hardBlocked:false,shortage:null,deferred:null,fullCoverage:true};
+  if(task.optional)return {missing,hardBlocked:false,shortage:null,deferred:{task:task.name,reason:`缺少${missing}人，建议延期`,need:target,actual:0},fullCoverage:false};
+  const shortage={task:task.name,need:target,actual,min:minimum,option:actual>=minimum?`缩减至${actual}人（最低${minimum}人）`:`人员不足，无法满足最低${minimum}人`};
+  return {missing,hardBlocked:actual<minimum,shortage,deferred:null,fullCoverage:false};
 }
-data.plan={assignments:Object.values(assignments).filter(a=>a.tasks.length),resultTasks,shortages,deferred,tieLogs,selected:true,createdAt:new Date().toISOString()};data.published=false;data.randomTieLog=tieLogs;save();render();document.querySelector('#planResult').innerHTML=`<div class="notice ${shortages.length||deferred.length?'':'good'}"><strong>${shortages.length||deferred.length?'存在人员缺口/备选事项':'主方案可执行'}</strong><br>排序依据：${workloadMode()}。随机同分结果已记录。</div>${resultTasks.map(t=>`<div class="item"><div class="meta"><strong>${esc(t.task)} <span class="pill">${t.count}人</span></strong><small>${t.assigned.join('、')}${t.short?'（人数缩减）':''}</small></div></div>`).join('')}${shortages.length?`<h3>备选建议</h3>${shortages.map(s=>`<div class="notice">${esc(s.task)}：需求${s.need}人，当前${s.actual}人。建议：${esc(s.option)}</div>`).join('')}`:''}${deferred.length?`<h3>可延期项目</h3>${deferred.map(d=>`<div class="notice">${esc(d.task)}：${esc(d.reason)}</div>`).join('')}`:''}<p class="muted">此演示的备选建议仅供管理员判断；真实部署版本会配置硬性安全/资质规则并阻止违规发布。</p>`;}
-function publishPlan(){if(!data.plan)return;data.published=true;save();render();document.querySelector('#planResult').insertAdjacentHTML('afterbegin','<div class="notice good">已发布（本地演示）。员工视图已更新。</div>')}
+function compute(){
+  let pool=activeStaff();
+  if(!pool.length){alert('没有可参与排工的员工');return}
+  let loads=Object.fromEntries(pool.map(s=>[s.id,sourceWorkload(s.id)]));
+  let projectedLoads={...loads};
+  let assignments=Object.fromEntries(pool.map(s=>[s.id,{personId:s.id,personName:s.name,tasks:[]} ]));
+  let resultTasks=[],shortages=[],deferred=[],hardViolations=[];let used=new Set();let tieLogs=[];
+  // Tasks are allocated in configured order; non-multi tasks consume personnel.
+  for(let task of data.tasks.filter(t=>t.active!==false)){
+    let candidates=pool.filter(s=>task.multi||!used.has(s.id));
+    let tieSorted=[];
+    if(task.rule==='low'||task.rule==='high'){
+      candidates.sort((a,b)=>task.rule==='low'?projectedLoads[a.id]-projectedLoads[b.id]:projectedLoads[b.id]-projectedLoads[a.id]);
+      let top=candidates.length?projectedLoads[candidates[0].id]:null;
+      let ties=candidates.filter(s=>projectedLoads[s.id]===top);
+      if(ties.length>1){let shuffled=shuffle(ties);tieSorted=shuffled.map(s=>s.name);let tieSet=new Set(ties.map(s=>s.id));candidates=[...shuffled,...candidates.filter(s=>!tieSet.has(s.id))];tieLogs.push({task:task.name,group:ties.map(s=>s.name),result:tieSorted})}
+    }else candidates=shuffle(candidates);
+    let picked=candidates.slice(0,Math.min(task.count,candidates.length));
+    let actualCount=picked.length;
+    let allocation=allocationStatus(task,actualCount);
+    let missing=allocation.missing;
+    let deferredTask=Boolean(allocation.deferred);
+    if(allocation.shortage)shortages.push(allocation.shortage);
+    if(allocation.hardBlocked)hardViolations.push(allocation.shortage);
+    if(allocation.deferred){deferred.push(allocation.deferred);actualCount=0;picked=[];}
+    if(picked.length){let split=task.points/picked.length;for(let person of picked){assignments[person.id].tasks.push({id:task.id,name:task.name,points:split,done:false});projectedLoads[person.id]+=split;if(!task.multi)used.add(person.id);}}
+    resultTasks.push({task:task.name,count:actualCount,target:task.count,points:task.points,assigned:picked.map(s=>s.name),short:missing>0,deferred:deferredTask,min:task.min});
+  }
+  let fullCoverage=shortages.length===0&&deferred.length===0;
+  let hardBlocked=hardViolations.length>0;
+  data.plan={assignments:Object.values(assignments).filter(a=>a.tasks.length),resultTasks,shortages,deferred,hardViolations,fullCoverage,hardBlocked,tieLogs,selected:true,createdAt:new Date().toISOString()};
+  data.published=false;data.randomTieLog=tieLogs;save();render();
+  let status=hardBlocked?'存在硬性人数不足，禁止发布':fullCoverage?'主方案可执行':'存在人员缺口/延期备选';
+  let statusClass=fullCoverage?'good':hardBlocked?'':'notice';
+  document.querySelector('#planResult').innerHTML=`<div class="notice ${statusClass}"><strong>${status}</strong><br>排序依据：${workloadMode()}。随机同分结果已记录。</div>`+resultTasks.map(t=>`<div class="item"><div class="meta"><strong>${esc(t.task)} <span class="pill">实际 ${t.count}/${t.target}人</span></strong><small>${t.assigned.join('、')||'未分配'}${t.short?'（人数不足）':''}${t.deferred?'（建议延期）':''}</small></div></div>`).join('')+(shortages.length?`<h3>人员不足与缩减建议</h3>${shortages.map(s=>`<div class="notice">${esc(s.task)}：需求${s.need}人，当前${s.actual}人，最低${s.min}人。建议：${esc(s.option)}</div>`).join('')}`:'')+(deferred.length?`<h3>可延期项目</h3>${deferred.map(d=>`<div class="notice">${esc(d.task)}：${esc(d.reason)}</div>`).join('')}`:'')+`<p class="muted">${hardBlocked?'最低人数未满足，系统将阻止发布。':'备选建议仅供管理员判断；发布前仍会进行约束检查。'}</p>`;
+}
+function publishPlan(){
+  if(!data.plan)return alert('请先计算安排');
+  if(data.plan.hardBlocked||data.plan.hardViolations?.length)return alert('发布被阻止：至少一项工作未满足最低人数要求。请调整人员、任务人数或延期项目后重新计算。');
+  if(data.plan.shortages?.length||data.plan.deferred?.length){let summary=[...(data.plan.shortages||[]).map(s=>`${s.task} 缩减至 ${s.actual}/${s.need} 人`),...(data.plan.deferred||[]).map(d=>`${d.task} 延期`)].join('\n');if(!confirm('当前安排存在缺员缩减或延期备选：\n'+summary+'\n\n确认按此备选方案发布吗？'))return}
+  data.published=true;data.plan.published=true;data.plan.publishedAt=new Date().toISOString();save();render();document.querySelector('#planResult').insertAdjacentHTML('afterbegin','<div class="notice good">已发布（本地演示）。员工视图已更新。</div>')
+}
 function completeNext(pid){if(!data.published){alert('安排尚未发布');return}let a=data.plan.assignments.find(x=>x.personId===pid);let t=a?.tasks.find(x=>!x.done);if(!t)return;t.done=true;let s=data.staff.find(x=>x.id===pid);let rec={personId:pid,personName:s.name,taskName:t.name,points:Number(t.points.toFixed(2)),time:new Date().toLocaleString()};data.completed.push(rec);data.currentWorkload[pid]=(currentPoints(pid)+rec.points);save();render();}
 function toggleOff(id){let s=data.staff.find(x=>x.id===id);s.off=!s.off;data.plan=null;data.published=false;save();render();document.querySelector('#planResult').innerHTML='<p class="muted">出勤已变更。请重新计算安排，系统将尽量保持局部调整。</p>'}
 function removeStaff(id){if(!confirm('删除此员工？'))return;data.staff=data.staff.filter(s=>s.id!==id);data.plan=null;data.published=false;save();render()}
