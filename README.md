@@ -18,3 +18,10 @@ Open `index.html` in a modern browser. Data remains in that browser's local stor
 - 报表显示批准工作入账、账本净变动和记录数，并列出申报、参考及核定/入账值。
 - 可导出筛选明细 CSV 与员工汇总 CSV。
 - CSV 使用 UTF-8 BOM，适配常见 Excel 打开方式。
+
+## Fix9 数据安全
+- 完整 JSON 备份下载（包含人员、任务、完成记录、临时工作、账本及参考表等当前数据）。
+- 导入前进行 JSON 与基本结构校验，并展示记录数量预览。
+- 恢复前需用户确认；恢复前自动下载当前浏览器数据备份。
+- 支持取消恢复，限制备份文件大小为 15 MB。
+- 本版本仍是浏览器 localStorage 本地演示，不提供云端同步；备份文件应妥善保管。
