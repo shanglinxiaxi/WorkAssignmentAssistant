@@ -9,3 +9,10 @@
 - Catalog items can be added, edited, and deleted. Historical submissions retain their reference snapshot.
 - Formal assigned-task completion now asks employees to declare actual workload (task value is only a prefill/reference).
 - Admin review allows entering the approved workload value before approval; ledger records approved value plus declaration/reference context.
+
+## Fix8
+- 新增统计报表：日期范围、员工、记录类型筛选。
+- 新增员工汇总表：批准工作量、账本净变动、记录数。
+- 明细中分开展示申报值、参考值与核定/入账值。
+- 支持导出筛选明细 CSV 和员工汇总 CSV（UTF-8 BOM，便于 Excel 识别）。
+- 新产生的工作完成、临时工作和账本记录附加 ISO 时间戳，报表日期筛选优先使用该时间。
