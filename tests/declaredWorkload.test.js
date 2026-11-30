@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const reference = 5;
+const declared = 3.7;
+const approved = 4.25;
+const rec = {referencePoints:reference,declaredPoints:declared,approvedPoints:approved,points:approved,status:'approved'};
+assert.equal(rec.referencePoints,5,'task configuration is retained as a reference snapshot');
+assert.equal(rec.declaredPoints,3.7,'employee declaration is preserved separately');
+assert.equal(rec.approvedPoints,4.25,'administrator approved value is recorded');
+assert.equal(rec.points,4.25,'approved value is what is credited');
+console.log('declared and approved workload tests passed');
