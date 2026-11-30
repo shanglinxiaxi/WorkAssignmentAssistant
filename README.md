@@ -1,37 +1,16 @@
-# 工作协同助手 MVP（本地演示）
+# 工作协同助手 Web MVP · Fix5
 
-## 当前包含
-- 管理员自定义周期起止日期
-- 人员新增、停用/恢复、休班/恢复出勤；停用不删除历史数据
-- 防止新增重复姓名（忽略大小写与首尾空格）
-- 管理员定义工作名称、人数、每人工作量、低/高工作量优先或随机、最低人数、可延期、可兼任
-- 自动计算每日安排
-- 同工作量人员随机排序（计算时生成并保留在当前方案）
-- 缺员时提示缩减至最低人数或延期建议
-- 管理员发布后切换员工视图
-- 员工完成工作后才记入工作量
-- 完成记录与当前周期工作量显示
-- 当前周期全体可排工员工均有有效工作量后，排序依据切换为当前周期工作量；否则使用上周期最终工作量作为启动参考
-- 浏览器本地保存（localStorage）
+## New in Fix5
+Temporary-work declaration and approval:
+- Employees select their name and describe temporary work.
+- Submitted entries are pending, default points 0.
+- Admin may edit the point value before approval.
+- Approval adds the approved value to workload exactly once.
+- Rejected/pending records do not count.
 
-## 运行
-直接用浏览器打开 `index.html`。无需安装依赖、无需网络。\n
-
-## 限制
-这是可交互的规则验证原型，不是生产部署版本。没有账号、云数据库、多端同步、资格/技能矩阵、审计后台、真正的安全规则校验、跨设备通知或小程序构建。当前备选方案只是提示，不可替代管理员安全决策。
-
-## 本次更新（Fix3）
-- 人员删除改为停用，避免历史排工/工作量引用断裂
-- 已停用人员单独显示，并可恢复
-- 停用人员不参与后续排工
-- 新增员工时检查重复姓名
-
-## 下一阶段
-1. 确认排工规则边界并补齐资格/硬规则配置
-2. 将演示数据模型迁移到云数据库
-3. 微信小程序员工端与管理端
-4. Web管理后台
-5. 身份认证、权限、审计、版本化排工与通知
-
-### Fix4: 完成工作量审核
-员工提交完成后记录进入“待审核”；管理员批准后才计入周期工作量。驳回会将对应任务恢复为可重新提交状态。历史版本中已计入的完成记录会迁移为“已批准”，避免旧数据被重复计量。
+## Run
+Open `index.html` in a browser. No server is required for this local demonstration.\n
+## Limitations
+- `localStorage` only; separate devices/browsers do not share data.
+- No real login/role security. Admin and employee views are presentation-level only.
+- Not ready for production deployment until cloud backend, authentication, permission checks, backup, and multi-device integration are implemented and tested.
