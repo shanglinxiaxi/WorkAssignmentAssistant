@@ -1,0 +1,6 @@
+page { background: #f3f4f6; color: #1f2937; font-family: sans-serif; }
+.container { padding: 28rpx; }
+.card { background: #fff; border-radius: 18rpx; padding: 28rpx; margin-bottom: 24rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,.04); }
+.title { font-size: 34rpx; font-weight: 700; margin-bottom: 12rpx; }
+.subtle { color: #6b7280; font-size: 26rpx; }
+.button { margin-top: 20rpx; background: #2563eb; color: white; border-radius: 12rpx; }

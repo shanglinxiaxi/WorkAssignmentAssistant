@@ -22,3 +22,21 @@
 - 新增备份文件导入预览、结构验证、恢复确认及取消恢复。
 - 恢复前自动导出当前数据作为安全副本。
 - 备份导入限制 15 MB，提示备份文件包含个人工作数据。
+
+## Fix10
+- 新增操作审计记录面板及CSV导出。
+- 记录批准/驳回、账本调整、参考表增删改、人员状态变更、发布排工、备份导出及恢复等操作。
+- 审计记录随备份迁移，保留最近3000条，页面展示最近250条。
+- 明确当前本地MVP无法验证操作者身份。
+
+## Fix10
+- 新增操作审计面板及CSV导出。
+- 记录正式/临时工作批准与驳回、账本调整、参考表增删改、人员状态变更、排工发布、备份导出与恢复。
+- 审计随备份保存，最多3000条，界面展示最近250条。
+- 明确本地MVP无法验证实际操作者身份。
+
+## Fix11
+- Added native WeChat Mini Program scaffold in `wechat-mini-program/`.
+- Added cloud data model proposal and security baseline.
+- Documented planned Cloud Base functions and integration steps.
+- No cloud credentials or live backend added; existing Web MVP behavior remains unchanged.

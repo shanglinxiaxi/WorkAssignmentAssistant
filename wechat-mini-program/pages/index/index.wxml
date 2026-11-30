@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="card">
+    <view class="title">工作协同助手 · 小程序接入预备版</view>
+    <view class="subtle">原生小程序入口框架已准备。当前展示演示状态，尚未连接云数据库或真实账号。</view>
+  </view>
+  <view class="card">
+    <view class="title">我的工作</view>
+    <view class="subtle">接入完成后，这里显示当前周期安排、待完成任务与提交记录。</view>
+    <button class="button" bindtap="showComingSoon">查看接入状态</button>
+  </view>
+  <view class="card">
+    <view class="title">工作量申报</view>
+    <view class="subtle">后续接入员工实际申报、参考值展示、审核状态查询。申报值、参考值和管理员核定值将独立保存。</view>
+  </view>
+  <view class="card">
+    <view class="title">云端接入状态</view>
+    <view class="subtle">{{cloudStatus}}</view>
+  </view>
+</view>

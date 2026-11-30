@@ -25,3 +25,15 @@ Open `index.html` in a modern browser. Data remains in that browser's local stor
 - 恢复前需用户确认；恢复前自动下载当前浏览器数据备份。
 - 支持取消恢复，限制备份文件大小为 15 MB。
 - 本版本仍是浏览器 localStorage 本地演示，不提供云端同步；备份文件应妥善保管。
+
+## Fix10 操作审计
+重要管理操作自动记录时间、操作名称、类别、对象及详情，可导出CSV。审计日志随备份保存，最多保留3000条。此版本为本地浏览器演示，不具备登录身份认证，不能证明实际操作者身份。
+
+## Fix10 操作审计
+重要管理操作自动记录时间、操作名称、类别、对象及详情，可导出CSV。审计日志随备份保存，最多保留3000条。此版本为本地浏览器演示，不具备登录身份认证，不能证明实际操作者身份。
+
+## Fix11 — WeChat Mini Program integration preparation
+- Added `wechat-mini-program/` native Mini Program starter shell.
+- Added proposed Cloud Base data model, collection plan, and cloud function security notes.
+- This is **preparation only**: no AppID/environment ID, cloud database, cloud functions, login, or real cross-device sync configured.
+- Web MVP remains localStorage-based. Mini Program starter is currently a status/demo shell and does not share live data.
