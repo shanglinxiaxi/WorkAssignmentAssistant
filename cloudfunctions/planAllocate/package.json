@@ -1,0 +1,8 @@
+{
+  "name": "planAllocate",
+  "version": "1.0.0",
+  "description": "Work assignment candidate allocation function",
+  "main": "index.js",
+  "dependencies": {},
+  "engines": {"node": "16"}
+}

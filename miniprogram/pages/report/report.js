@@ -1,0 +1,10 @@
+const store=require('../../utils/store');
+const builder=require('../../shared/reportBuilder');
+Page({data:{start:'',end:'',report:null,previewText:'',ready:false},
+ onLoad(){const now=new Date();const y=now.getFullYear(),m=now.getMonth();this.setData({start:this.formatDate(new Date(y,m,1)),end:this.formatDate(new Date(y,m+1,0))});},
+ formatDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;},
+ changeStart(e){this.setData({start:e.detail.value,ready:false,report:null});},changeEnd(e){this.setData({end:e.detail.value,ready:false,report:null});},
+ buildCurrentReport(){if(!this.data.start||!this.data.end||this.data.start>this.data.end){wx.showToast({title:'请检查报告起止日期',icon:'none'});return null;}const report=builder.buildReport(store.getData(),this.data.start,this.data.end);const preview=`周期：${report.start} 至 ${report.end}\n任务记录：${report.totals.taskTotal}\n已完成：${report.totals.completed}\n待审核：${report.totals.pending}\n未完成：${report.totals.unfinished}\n临时工作：${report.totals.tempTotal}（批准 ${report.totals.approvedTempCount} / 待审核 ${report.totals.pendingTempCount}）\n确认工作量：${report.totals.totalPoints}\n\n人员统计：\n${report.employeeStats.map(p=>`${p.name}｜参与 ${p.taskCount}｜任务工作量 ${p.taskPoints.toFixed(2)}｜临时 ${p.tempPoints.toFixed(2)}｜合计 ${p.totalPoints.toFixed(2)}`).join('\n')}`;this.setData({report,previewText:preview,ready:true});return report;},
+ generate(){this.buildCurrentReport();},
+ exportCSV(){const report=this.data.report||this.buildCurrentReport();if(!report)return;const csv=builder.toCSV(report);const fs=wx.getFileSystemManager();const filePath=`${wx.env.USER_DATA_PATH}/work-report-${report.start}-${report.end}.csv`;fs.writeFile({filePath,data:csv,encoding:'utf8',success:()=>{if(wx.shareFileMessage){wx.shareFileMessage({filePath,success:()=>wx.showToast({title:'报告已分享',icon:'success'}),fail:()=>wx.showToast({title:'CSV已生成',icon:'none'})});}else wx.showModal({title:'报告已生成',content:'CSV文件已保存到小程序本地目录：'+filePath,showCancel:false});},fail:err=>{console.error(err);wx.showToast({title:'报告文件生成失败',icon:'none'});}});}
+});

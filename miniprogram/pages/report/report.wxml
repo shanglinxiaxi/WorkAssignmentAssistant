@@ -1,0 +1,5 @@
+<view class="container">
+ <view class="card"><view class="title">周期工作报告</view><view class="muted">自定义统计周期，生成可导出的人员、任务、临时工作及审核记录报告。</view></view>
+ <view class="card"><view class="label">报告开始日期</view><picker mode="date" value="{{start}}" bindchange="changeStart"><view class="picker-value">{{start || '请选择开始日期'}}</view></picker><view class="label">报告结束日期</view><picker mode="date" value="{{end}}" bindchange="changeEnd"><view class="picker-value">{{end || '请选择结束日期'}}</view></picker><button class="btn" bindtap="generate">生成报告预览</button></view>
+ <view wx:if="{{ready}}" class="card"><view class="title">报告预览</view><view class="preview-text">{{previewText}}</view><button class="btn" bindtap="exportCSV">导出 CSV 报告</button><view class="muted">CSV 可用 Excel、WPS 打开。当前版本导出本机数据；云端汇总尚未接入。</view></view>
+</view>

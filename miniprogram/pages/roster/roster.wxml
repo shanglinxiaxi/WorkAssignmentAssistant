@@ -1,0 +1,1 @@
+<view class="container"><view class="card"><view class="title">班组安排公示</view><view class="muted">展示工作安排。正式版将由管理员发布排班。</view></view><view class="card" wx:for="{{tasks}}" wx:key="id"><view class="title">{{item.name}}</view><view>参与人员：{{item.partnersText || '尚未分配'}}</view><view class="tag">{{item.status}}</view></view><view class="card muted">{{notice}}</view></view>

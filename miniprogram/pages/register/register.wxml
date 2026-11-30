@@ -1,0 +1,11 @@
+<view class="container">
+  <view class="card">
+    <view class="title">员工注册</view>
+    <view class="muted">填写真实员工信息提交申请。注册成功后需管理员审核，通过后才能查看正式工作安排。</view>
+    <view class="field-label">姓名 *</view><input placeholder="请输入姓名" maxlength="30" value="{{name}}" bindinput="inputName" />
+    <view class="field-label">员工编号 *</view><input placeholder="请输入员工编号 / 工号" maxlength="40" value="{{employeeCode}}" bindinput="inputCode" />
+    <view class="field-label">部门 / 班组</view><input placeholder="选填" maxlength="60" value="{{department}}" bindinput="inputDepartment" />
+    <button class="btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submitRegistration">提交注册申请</button>
+  </view>
+  <view class="card muted">隐私提示：当前仅收集姓名、员工编号和部门/班组；正式启用前应由管理员配置云端环境和审核权限。</view>
+</view>

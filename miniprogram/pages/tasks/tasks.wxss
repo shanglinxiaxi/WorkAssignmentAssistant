@@ -1,0 +1,2 @@
+/* task page uses shared styles */
+.submission{margin-top:20rpx;padding-top:16rpx;border-top:1rpx solid #eee}.label{font-size:28rpx;font-weight:600;margin:14rpx 0 8rpx}.submission input,.submission textarea{background:#f5f7fa;border-radius:12rpx;padding:18rpx;box-sizing:border-box;width:100%;margin-bottom:10rpx}.submission textarea{min-height:90rpx}

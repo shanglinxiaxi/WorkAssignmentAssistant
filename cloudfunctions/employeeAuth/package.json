@@ -1,0 +1,9 @@
+{
+  "name": "employeeAuth",
+  "version": "1.0.0",
+  "description": "Employee registration and admin approval cloud function",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

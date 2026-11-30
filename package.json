@@ -1,0 +1,10 @@
+{
+  "name": "work-assignment-mini-program",
+  "version": "0.7.2",
+  "private": true,
+  "description": "WeChat mini-program work assignment assistant",
+  "scripts": {
+    "test": "node tests/employeeRegistration.test.js && node tests/planAllocate.test.js && node tests/reportBuilder.test.js",
+    "check": "find . -name '*.js' -print0 | xargs -0 -n1 node --check"
+  }
+}

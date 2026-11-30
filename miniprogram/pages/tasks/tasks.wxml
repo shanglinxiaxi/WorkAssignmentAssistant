@@ -1,0 +1,18 @@
+<view class="container">
+ <view class="card" wx:for="{{tasks}}" wx:key="id">
+  <view class="title">{{item.name}}</view>
+  <view class="muted">协作人员：{{item.partnersText || '暂无'}}</view>
+  <view class="tag">{{item.status}}</view>
+  <view wx:if="{{item.status==='待完成'}}" class="submission">
+   <view class="label">本次实际工作量</view>
+   <input type="digit" placeholder="请输入工作量（默认1.0）" value="{{workPointsDraft[item.id]}}" data-id="{{item.id}}" bindinput="inputPoints" />
+   <view class="muted">可填0；正式工作量需管理员确认后计入。</view>
+   <view class="label">完成备注（选填）</view>
+   <textarea placeholder="填写实际完成情况" value="{{workNotesDraft[item.id]}}" data-id="{{item.id}}" bindinput="inputNote" auto-height="true" />
+   <button class="btn" data-id="{{item.id}}" bindtap="completeTask">提交完成与工作量</button>
+  </view>
+  <view wx:elif="{{item.status==='待管理员确认'}}" class="muted">已提交完成，工作量：{{item.actualWorkPoints}}，等待管理员审核</view>
+  <view wx:else class="muted">已确认完成 · 确认工作量：{{item.confirmedWorkPoints || item.actualWorkPoints || 0}}</view>
+ </view>
+ <view wx:if="{{!tasks.length}}" class="card muted">暂无任务安排。</view>
+</view>
