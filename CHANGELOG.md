@@ -9,3 +9,7 @@
 
 ## Fix42
 - Fixed HTML-to-JavaScript linkage: the main application now loads the canonical external `script.js` file.
+
+
+## Fix46
+Invite direct-share fallback, WeChat detection, clipboard fallback, cache-busting and UI version bump.

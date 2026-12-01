@@ -14,3 +14,7 @@ This version still requires manual signaling exchange: Device A generates an inv
 
 ## Architecture constraint
 No central business server or central business database. Nodes keep local data and exchange event records when a peer connection is established. Pairing records are not proof of live connectivity.
+
+
+## Fix46
+Invite sharing compatibility and clipboard fallback. See `README_Fix46.md`.
