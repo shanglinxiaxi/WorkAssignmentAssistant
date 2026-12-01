@@ -13,3 +13,9 @@
 - The current implementation still supports one active WebRTC PeerConnection/DataChannel at a time; true simultaneous multi-path mesh routing is not implemented in Fix39.
 - Network-change events do not recreate a PeerConnection by themselves; the browser needs fresh signaling when the connection is lost.
 - Background sync is not guaranteed when a mobile browser is suspended or closed.
+
+## Fix40
+- Simplified member invitation UX and removed duplicated invitation panels/IDs.
+- Added direct share (Web Share API) with clipboard fallback.
+- Moved manual JSON acceptance to an advanced disclosure.
+- New-device one-click onboarding remains a future backend/peer-protocol task; current invite requires matching local chain/staff records.
