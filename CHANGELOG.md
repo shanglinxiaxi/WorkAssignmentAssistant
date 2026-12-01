@@ -5,3 +5,7 @@
 - Reduced panel copy and controls for smaller screens; retained manual paste as the universal fallback.
 - Clarifies limitations: SDP exchange is still manual, direct WebRTC may be blocked by network conditions, and closed/suspended mobile pages do not provide guaranteed background sync.
 - No central business server, background-service claims, or fabricated online/discovery states added.
+
+
+## Fix42
+- Fixed HTML-to-JavaScript linkage: the main application now loads the canonical external `script.js` file.
