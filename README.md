@@ -1,39 +1,16 @@
-# WorkAssignmentAssistant Web MVP — Fix7
+# 工作协同助手 Web MVP · Fix13
 
-A local-browser demo build. This release adds an optional work-content reference catalog for temporary-work submissions.
+本版本基于 Fix12，继续完善链条任务的管理员操作。
 
-## Workload policy
-- No universal fixed workload points are imposed by the system.
-- Employees report actual work content and workload value.
-- Reference catalog values are optional, advisory only, and editable by the employee at submission.
-- Admin review determines the approved workload amount.
-- Submission records retain declared value and reference snapshot; only approved amounts are added to the local ledger.
+## Fix13 更新
+- 已发布且尚未被接受的任务可编辑：标题、参考工作量、截止日期、任务说明。
+- 修改会递增任务版本号，并保存修改前后内容的本地历史。
+- 管理员可取消尚未批准的任务；取消后记录保留，不删除历史。
+- 员工端显示取消状态，取消任务不可接受或提交。
+- 指定员工发布时增加选择校验。
 
-## Run
-Open `index.html` in a modern browser. Data remains in that browser's local storage. This is **not** a cloud-connected multi-user deployment.
-- Formal assigned-task completion also prompts employees for their actual workload. Admin review can edit the approved amount before ledger entry.
+## 使用
+直接打开 `index.html`。数据仍仅保存于当前浏览器本地存储；员工身份、跨设备P2P同步、真实链管理员授权尚未实现。
 
-## Fix8 统计报表
-- 管理员可按日期区间、员工、记录类型筛选账本数据。
-- 报表显示批准工作入账、账本净变动和记录数，并列出申报、参考及核定/入账值。
-- 可导出筛选明细 CSV 与员工汇总 CSV。
-- CSV 使用 UTF-8 BOM，适配常见 Excel 打开方式。
-
-## Fix9 数据安全
-- 完整 JSON 备份下载（包含人员、任务、完成记录、临时工作、账本及参考表等当前数据）。
-- 导入前进行 JSON 与基本结构校验，并展示记录数量预览。
-- 恢复前需用户确认；恢复前自动下载当前浏览器数据备份。
-- 支持取消恢复，限制备份文件大小为 15 MB。
-- 本版本仍是浏览器 localStorage 本地演示，不提供云端同步；备份文件应妥善保管。
-
-## Fix10 操作审计
-重要管理操作自动记录时间、操作名称、类别、对象及详情，可导出CSV。审计日志随备份保存，最多保留3000条。此版本为本地浏览器演示，不具备登录身份认证，不能证明实际操作者身份。
-
-## Fix10 操作审计
-重要管理操作自动记录时间、操作名称、类别、对象及详情，可导出CSV。审计日志随备份保存，最多保留3000条。此版本为本地浏览器演示，不具备登录身份认证，不能证明实际操作者身份。
-
-## Fix11 — WeChat Mini Program integration preparation
-- Added `wechat-mini-program/` native Mini Program starter shell.
-- Added proposed Cloud Base data model, collection plan, and cloud function security notes.
-- This is **preparation only**: no AppID/environment ID, cloud database, cloud functions, login, or real cross-device sync configured.
-- Web MVP remains localStorage-based. Mini Program starter is currently a status/demo shell and does not share live data.
+## 运行
+无需安装依赖，无需网络。
