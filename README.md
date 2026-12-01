@@ -1,16 +1,16 @@
-# 工作协同助手 Web MVP · Fix13
+# WorkAssignmentAssistant Web MVP — Fix38
 
-本版本基于 Fix12，继续完善链条任务的管理员操作。
+Fix38 is a mobile-first usability pass on the decentralized P2P connection workflow.
 
-## Fix13 更新
-- 已发布且尚未被接受的任务可编辑：标题、参考工作量、截止日期、任务说明。
-- 修改会递增任务版本号，并保存修改前后内容的本地历史。
-- 管理员可取消尚未批准的任务；取消后记录保留，不删除历史。
-- 员工端显示取消状态，取消任务不可接受或提交。
-- 指定员工发布时增加选择校验。
 
-## 使用
-直接打开 `index.html`。数据仍仅保存于当前浏览器本地存储；员工身份、跨设备P2P同步、真实链管理员授权尚未实现。
+## What changed
+- A short three-step phone pairing guide.
+- System share sheet for generated SDP text (Web Share API), with clipboard fallback.
+- Smaller connection textareas and streamlined labels.
+- Existing WebRTC DataChannel incremental event sync, event validation, persistent sync queue, topology snapshot, and business workflow remain included.
 
-## 运行
-无需安装依赖，无需网络。
+## Pairing limitation
+This version still requires manual signaling exchange: Device A generates an invite, Device B imports it and generates an answer, and Device A imports that answer. The share sheet makes exchanging the text easier but does not replace signaling infrastructure. WebRTC direct connection may fail depending on network/NAT/firewall conditions. The page cannot guarantee background sync while closed or suspended.
+
+## Architecture constraint
+No central business server or central business database. Nodes keep local data and exchange event records when a peer connection is established. Pairing records are not proof of live connectivity.
