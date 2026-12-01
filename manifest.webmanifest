@@ -1,0 +1,9 @@
+{
+  "name": "工作协同助手",
+  "short_name": "工作助手",
+  "start_url": "./#home",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#142236",
+  "description": "本地优先的工作协同与任务助手"
+}
